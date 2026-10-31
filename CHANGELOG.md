@@ -1,3 +1,9 @@
+`2.0.7`
+* Combat tracker: claiming an initiative slot works again on Foundry 13 and 14. The claim was recorded, but drawing the tracker afterwards read the claimant's status icons from a token field those versions no longer have, so the tracker failed to render and no slot could be claimed. Status icons on a claimed slot now come from the actor's temporary effects.
+* Adding a combatant to an encounter that is not yet the active one no longer throws.
+* The slot's right-click menu is the system's again on Foundry 14: "Update Initiative" edits the slot's value, and "Remove Combatant" goes through the slot bookkeeping (the entry is found by its Foundry 14 label; before, the core entries ran untouched and the slot's claims were left behind). Re-rolling a slot is not offered.
+* Statuses that last one check or one encounter expire again on Foundry 14, which keeps only an effect's own fields under its data; the duration now also travels as a flag on the effect.
+
 `2.0.6`
 * Granted weapons: equipment that puts a weapon in its owner's hands now does so. An item's OggDude weapon profile (an Explosives Belt's charge, a Repulsor Fist, a Z-6 Jetpack's rocket launcher, a power suit's built-in launchers, an Ithorian's Bellow, an AB-75 Bo-Rifle's melee mode) imports as a weapon the item grants, and attachments do the same (a Stun Blaster, an Under-Barrel Flame Projector, a Boot Blade, a Retractable Garrote).
   * The weapon appears in the owner's Weapons list, wielded, with no encumbrance of its own, while the item is carried (and worn or wielded, for armour and weapons). It is marked with a link icon naming the item, and goes when the item is stowed, taken off, uninstalled or deleted.

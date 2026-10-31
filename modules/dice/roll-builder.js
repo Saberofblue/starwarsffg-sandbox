@@ -175,7 +175,7 @@ export default class RollBuilderFFG extends FormApplication {
             if (actorEffects) {
               const toDelete = [];
               for (const activeEffect of actorEffects.contents) {
-                if (activeEffect?.system?.duration === "once") {
+                if ((activeEffect?.flags?.starwarsffg?.duration ?? activeEffect?.system?.duration) === "once") {
                   toDelete.push(activeEffect._id);
                 }
               }

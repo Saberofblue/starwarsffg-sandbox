@@ -56,7 +56,7 @@ export function slotOf(page: Page, combatantId: string): Locator {
 
 /** The "roll initiative" control a slot offers while it has no value yet. */
 export function rollControl(slot: Locator): Locator {
-  return slot.locator('a.combatant-control.roll');
+  return slot.locator('.combatant-control.roll');
 }
 
 /** The slot offering the claim link - the one whose turn it is. */
@@ -121,7 +121,7 @@ export async function addSlot(
 export const SLOT_MENU = {
   updateInitiative: 'Update Initiative',
   clearInitiative: 'Clear Initiative',
-  removeCombatant: 'Remove Participant',
+  removeCombatant: 'Remove Combatant',
   removeSlot: 'Remove Initiative Slot',
   unclaim: 'Un-claim Initiative Slot',
 } as const;

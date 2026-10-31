@@ -136,6 +136,9 @@ export default defineConfig({
       testIgnore: [...NON_DEFAULT_SETTINGS, ...CANVAS],
       use: {
         ...devices['Desktop Chrome'],
+        // PW_CHANNEL=chrome (or msedge) runs on the installed browser when the bundled Chromium
+        // is older than the Foundry build accepts
+        channel: process.env.PW_CHANNEL || undefined,
         viewport: {
           width: 1440,
           height: 900
@@ -153,6 +156,7 @@ export default defineConfig({
       testIgnore: NON_DEFAULT_SETTINGS,
       use: {
         ...devices['Desktop Chrome'],
+        channel: process.env.PW_CHANNEL || undefined,
         viewport: { width: 1440, height: 900 },
         launchOptions: { args: launchArgs },
       },
@@ -163,6 +167,7 @@ export default defineConfig({
       testMatch: NON_DEFAULT_SETTINGS,
       use: {
         ...devices['Desktop Chrome'],
+        channel: process.env.PW_CHANNEL || undefined,
         viewport: { width: 1440, height: 900 },
         launchOptions: { args: launchArgs },
       },

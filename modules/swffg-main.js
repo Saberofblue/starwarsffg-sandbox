@@ -680,7 +680,9 @@ Hooks.once("init", async function () {
     // slot bookkeeping only applies to generic slots; named slots are handled by the core tracker
     if (game.settings.get("starwarsffg_sandbox", "useGenericSlots")) {
       Hooks.on("preCreateCombatant", async (combatant, context, options, combatantId) => {
-        await game.combat.handleCombatantAddition(combatant, context, options, combatantId);
+        // the combatant's own encounter, which need not be the active one yet
+        const combat = combatant.parent ?? game.combat;
+        if (combat?.handleCombatantAddition) await combat.handleCombatantAddition(combatant, context, options, combatantId);
       });
       CONFIG.FFG.preCombatDelete = Hooks.on("preDeleteCombatant", registerHandleCombatantRemoval);
     }
@@ -738,7 +740,9 @@ Hooks.once("init", async function () {
       changes: allSkillChanges['boost'],
       system: {
         duration: "once",
-      }
+      },
+      // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
+      flags: { starwarsffg: { duration: "once" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-setback-once",
@@ -747,7 +751,9 @@ Hooks.once("init", async function () {
       changes: allSkillChanges['setback'],
       system: {
         duration: "once",
-      }
+      },
+      // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
+      flags: { starwarsffg: { duration: "once" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-upgrade-once",
@@ -756,7 +762,9 @@ Hooks.once("init", async function () {
       changes: allSkillChanges['upgrade'],
       system: {
         duration: "once",
-      }
+      },
+      // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
+      flags: { starwarsffg: { duration: "once" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-success-once",
@@ -765,7 +773,9 @@ Hooks.once("init", async function () {
       changes: allSkillChanges['success'],
       system: {
         duration: "once",
-      }
+      },
+      // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
+      flags: { starwarsffg: { duration: "once" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-heavy-cover",
@@ -810,7 +820,9 @@ Hooks.once("init", async function () {
       changes: allSkillChanges['boost'],
       system: {
         duration: "combat",
-      }
+      },
+      // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
+      flags: { starwarsffg: { duration: "combat" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-setback-combat",
@@ -819,7 +831,9 @@ Hooks.once("init", async function () {
       changes: allSkillChanges['setback'],
       system: {
         duration: "combat",
-      }
+      },
+      // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
+      flags: { starwarsffg: { duration: "combat" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-upgrade-combat",
@@ -828,7 +842,9 @@ Hooks.once("init", async function () {
       changes: allSkillChanges['upgrade'],
       system: {
         duration: "combat",
-      }
+      },
+      // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
+      flags: { starwarsffg: { duration: "combat" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-success-combat",
@@ -837,7 +853,9 @@ Hooks.once("init", async function () {
       changes: allSkillChanges['success'],
       system: {
         duration: "combat",
-      }
+      },
+      // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
+      flags: { starwarsffg: { duration: "combat" } }
     });
 
     // custom statuses defined by the user

@@ -853,22 +853,19 @@ export class CombatFFG extends foundry.documents.Combat {
         const hidden = this._getTokenHidden(claimant.tokenId);
         let defeated = claimant.isDefeated;
 
+        // status icons on the claimant: Foundry 12+ keeps them on the actor's temporary effects
+        // (as `img`); older cores listed them on the token itself
         const effects = new Set();
-        if (claimant.token) {
-          claimant.token.effects.forEach((e) => effects.add(e))
-          if (claimant.token.overlayEffect) {
-            effects.add(claimant.token.overlayEffect);
-          }
-        }
+        for (const effect of claimant.token?.effects ?? []) effects.add(effect);
+        if (claimant.token?.overlayEffect) effects.add(claimant.token.overlayEffect);
 
         if (claimant.actor) {
           if (claimant.isDefeated) {
             defeated = true;
           }
-          for (const effect of claimant.actor.temporaryEffects) {
-            if (effect?.icon) {
-              effects.add(effect.icon);
-            }
+          for (const effect of claimant.actor.temporaryEffects ?? []) {
+            const img = effect?.img ?? effect?.icon;
+            if (img) effects.add(img);
           }
         }
 
@@ -1213,22 +1210,30 @@ export class CombatTrackerFFG extends foundry.applications.sidebar.tabs.CombatTr
   /** @override */
   _getEntryContextOptions() {
     const baseEntries = super._getEntryContextOptions();
-    // replace the default remove combatant entry with our custom one, which allows us to detect and remove extra slots
-    const updateCombatantEntry = baseEntries.find(i => i.name === "COMBAT.CombatantUpdate");
+    // Foundry 14 entries carry `label`/`onClick(event, li)`; 13 carried `name`/`callback(li)`
+    const labelOf = (entry) => entry?.label ?? entry?.name;
+    const matches = (entry, ...labels) => labels.includes(labelOf(entry));
+    const relabel = (entry, label) => { if ("label" in entry) entry.label = label; else entry.name = label; };
+    const handle = (entry, handler) => {
+      if ("label" in entry) {
+        entry.onClick = (event, li) => handler(li);
+        delete entry.callback;
+      } else {
+        entry.callback = handler;
+      }
+    };
+
+    // the core "update combatant" entry becomes the slot's initiative editor
+    const updateCombatantEntry = baseEntries.find((entry) => matches(entry, "COMBATANT.ACTIONS.Update", "COMBAT.CombatantUpdate"));
     if (updateCombatantEntry) {
-      updateCombatantEntry.name = "SWFFG.Notifications.Combat.Initiative.Update";
-      updateCombatantEntry.callback = async el => {
-        await this.viewed.updateCombatant(el);
-      };
-      baseEntries[0] = updateCombatantEntry;
+      relabel(updateCombatantEntry, "SWFFG.Notifications.Combat.Initiative.Update");
+      handle(updateCombatantEntry, async (el) => this.viewed.updateCombatant(el));
     }
 
-    const removeCombatantEntry = baseEntries.find(i => i.name === "COMBAT.CombatantRemove");
+    // removing a combatant goes through the slot bookkeeping, which can detect and remove extra slots
+    const removeCombatantEntry = baseEntries.find((entry) => matches(entry, "COMBATANT.ACTIONS.Remove", "COMBAT.CombatantRemove"));
     if (removeCombatantEntry) {
-      removeCombatantEntry.callback = async el => {
-        await this.viewed.removeCombatant(el);
-      };
-      baseEntries[4] = removeCombatantEntry;
+      handle(removeCombatantEntry, async (el) => this.viewed.removeCombatant(el));
     }
 
     const removeSlot = {
@@ -1255,10 +1260,10 @@ export class CombatTrackerFFG extends foundry.applications.sidebar.tabs.CombatTr
       },
     };
 
-    // remove reroll initiative
-    baseEntries.splice(2, 1);
+    // a slot is not rerolled
+    const kept = baseEntries.filter((entry) => !matches(entry, "COMBATANT.ACTIONS.Reroll", "COMBAT.CombatantReroll"));
 
-    return [...baseEntries, removeSlot, unClaimSlot];
+    return [...kept, removeSlot, unClaimSlot];
   }
 
   async _removeSlot(tracker, el) {
@@ -1422,7 +1427,7 @@ export default class CombatantFFG extends Combatant {
     }
     CONFIG.logger.debug(`Removing combat-length status effects from ${this.actor.name} on combatant removal`);
     const effects = this.actor.getEmbeddedCollection("ActiveEffect");
-    const toDelete = effects.filter(e => e?.system?.duration === "combat");
+    const toDelete = effects.filter(e => (e?.flags?.starwarsffg?.duration ?? e?.system?.duration) === "combat");
     if (toDelete) {
       await this.actor.deleteEmbeddedDocuments("ActiveEffect", toDelete.map(i => i.id));
     }

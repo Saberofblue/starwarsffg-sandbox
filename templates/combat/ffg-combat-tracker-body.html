@@ -109,7 +109,7 @@
 								{{ initiative }}
 							</span>
 						{{else if owner}}
-							<a class="combatant-control roll" data-tooltip="COMBAT.InitiativeRoll" data-action="rollInitiative" data-combatant-id="{{ combatantId }}"></a>
+							<button type="button" class="combatant-control roll" data-action="rollInitiative" data-combatant-id="{{ combatantId }}" data-tooltip aria-label="{{ localize "COMBAT.InitiativeRoll" }}" style="--initiative-icon: url('{{#if @root.initiativeIcon.icon}}{{ @root.initiativeIcon.icon }}{{else}}icons/svg/d20.svg{{/if}}'); --initiative-icon-hover: url('{{#if @root.initiativeIcon.hover}}{{ @root.initiativeIcon.hover }}{{else}}icons/svg/d20-highlight.svg{{/if}}');"></button>
 						{{/if}}
 					</div>
 				</li>
@@ -135,7 +135,7 @@
                 {{{ initiativeImage.triumphs }}}
 							</span>
 						{{else if owner}}
-							<a class="combatant-control roll" data-tooltip="COMBAT.InitiativeRoll" data-action="rollInitiative" data-combatant-id="{{ combatantId }}"></a>
+							<button type="button" class="combatant-control roll" data-action="rollInitiative" data-combatant-id="{{ combatantId }}" data-tooltip aria-label="{{ localize "COMBAT.InitiativeRoll" }}" style="--initiative-icon: url('{{#if @root.initiativeIcon.icon}}{{ @root.initiativeIcon.icon }}{{else}}icons/svg/d20.svg{{/if}}'); --initiative-icon-hover: url('{{#if @root.initiativeIcon.hover}}{{ @root.initiativeIcon.hover }}{{else}}icons/svg/d20-highlight.svg{{/if}}');"></button>
 						{{/if}}
 					</div>
 				</li>
