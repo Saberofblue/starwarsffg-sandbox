@@ -1427,7 +1427,7 @@ export default class CombatantFFG extends Combatant {
     }
     CONFIG.logger.debug(`Removing combat-length status effects from ${this.actor.name} on combatant removal`);
     const effects = this.actor.getEmbeddedCollection("ActiveEffect");
-    const toDelete = effects.filter(e => (e?.flags?.starwarsffg?.duration ?? e?.system?.duration) === "combat");
+    const toDelete = effects.filter(e => (e?.flags?.starwarsffg_sandbox?.duration ?? e?.system?.duration) === "combat");
     if (toDelete) {
       await this.actor.deleteEmbeddedDocuments("ActiveEffect", toDelete.map(i => i.id));
     }

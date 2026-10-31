@@ -742,7 +742,7 @@ Hooks.once("init", async function () {
         duration: "once",
       },
       // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
-      flags: { starwarsffg: { duration: "once" } }
+      flags: { starwarsffg_sandbox: { duration: "once" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-setback-once",
@@ -753,7 +753,7 @@ Hooks.once("init", async function () {
         duration: "once",
       },
       // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
-      flags: { starwarsffg: { duration: "once" } }
+      flags: { starwarsffg_sandbox: { duration: "once" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-upgrade-once",
@@ -764,7 +764,7 @@ Hooks.once("init", async function () {
         duration: "once",
       },
       // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
-      flags: { starwarsffg: { duration: "once" } }
+      flags: { starwarsffg_sandbox: { duration: "once" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-success-once",
@@ -775,7 +775,7 @@ Hooks.once("init", async function () {
         duration: "once",
       },
       // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
-      flags: { starwarsffg: { duration: "once" } }
+      flags: { starwarsffg_sandbox: { duration: "once" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-heavy-cover",
@@ -822,7 +822,7 @@ Hooks.once("init", async function () {
         duration: "combat",
       },
       // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
-      flags: { starwarsffg: { duration: "combat" } }
+      flags: { starwarsffg_sandbox: { duration: "combat" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-setback-combat",
@@ -833,7 +833,7 @@ Hooks.once("init", async function () {
         duration: "combat",
       },
       // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
-      flags: { starwarsffg: { duration: "combat" } }
+      flags: { starwarsffg_sandbox: { duration: "combat" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-upgrade-combat",
@@ -844,7 +844,7 @@ Hooks.once("init", async function () {
         duration: "combat",
       },
       // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
-      flags: { starwarsffg: { duration: "combat" } }
+      flags: { starwarsffg_sandbox: { duration: "combat" } }
     });
     CONFIG.statusEffects.push({
       id: "starwarsffg_sandbox-success-combat",
@@ -855,7 +855,7 @@ Hooks.once("init", async function () {
         duration: "combat",
       },
       // Foundry 14 keeps only the effect's own fields under `system`, so the duration also rides in a flag
-      flags: { starwarsffg: { duration: "combat" } }
+      flags: { starwarsffg_sandbox: { duration: "combat" } }
     });
 
     // custom statuses defined by the user
