@@ -42,8 +42,12 @@ async function globalSetup(config: FullConfig) {
     // holds user IDs as option values, so the user has to be picked by its visible label.
     // v14 renders a username field instead of the select; both come up client-side.
     await page.locator('#join-username, #join-game-form select[name="userid"]').first().waitFor({ timeout: 60_000 });
-    if (await page.locator('#join-username').count()) {
-      await page.locator('#join-username').fill('Gamemaster');
+    // 14.371 made #join-username a <select> of users again, where earlier v14 builds had a text field
+    const user = page.locator('#join-username');
+    if (await user.count()) {
+      const isSelect = await user.evaluate((el) => el.tagName === 'SELECT');
+      if (isSelect) await user.selectOption({ label: 'Gamemaster' });
+      else await user.fill('Gamemaster');
     } else {
       await page.locator('#join-game-form select[name="userid"]').selectOption({ label: 'Gamemaster' });
     }

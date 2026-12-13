@@ -106,6 +106,11 @@ export class ActorFFG extends foundry.documents.Actor {
         this.updateSource({img: "icons/svg/mystery-man.svg"});
       }
     }
+    // a player sees a scene with Token Vision through their own token, and Foundry's default is a
+    // token with no vision at all: player characters and the vehicles they fly get sight
+    if (["character", "vehicle"].includes(data.type) && data?.prototypeToken?.sight?.enabled === undefined) {
+      this.updateSource({"prototypeToken.sight.enabled": true});
+    }
     return {data, operation, user};
   }
 

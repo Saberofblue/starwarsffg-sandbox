@@ -495,3 +495,38 @@ test('a starting bonus may not take Obligation past double the starting value', 
 
   await creator.close(page);
 });
+
+test('an attitude toward the Force is offered under any ruleset, and background descriptions render their markup', async ({ world, page }) => {
+  const attitude = await world.addCreatorChoice({
+    item: 'background',
+    itemOverrides: { type: 'attitude', description: '<b>One</b> with the Force' },
+  });
+  const culture = await world.addCreatorChoice({
+    item: 'background',
+    itemOverrides: { type: 'culture', description: 'Born on a <i>Core</i> world' },
+  });
+
+  await creator.open(page);
+  await creator.chooseRules(page, 'eote');
+
+  const shown = await page.evaluate(({ attitude, culture }) => {
+    const options = (id) => [...document.querySelectorAll(`#${id} option`)].map((o) => o.value);
+    return { attitudes: options('force_attitude').includes(attitude), cultures: options('culture').includes(culture) };
+  }, { attitude, culture });
+  expect(shown.attitudes, 'Edge of the Empire still offers an attitude toward the Force').toBe(true);
+  expect(shown.cultures, 'and the culture').toBe(true);
+
+  const rendered = await page.evaluate(async ({ key, attitude, culture }) => {
+    const app = window[key];
+    await app.selectForceAttitude(attitude, 'qa attitude');
+    await app.selectCulture(culture, 'qa culture');
+    return {
+      attitude: document.querySelector('#force_attitude_desc')?.innerHTML ?? '',
+      culture: document.querySelector('#cultured_esc')?.innerHTML ?? '',
+    };
+  }, { key: '__qaCreator', attitude, culture });
+  expect(rendered.attitude, 'the description keeps its bold, rather than showing the tag').toContain('<b>One</b>');
+  expect(rendered.culture, 'and so does the culture').toContain('<i>Core</i>');
+
+  await creator.close(page);
+});

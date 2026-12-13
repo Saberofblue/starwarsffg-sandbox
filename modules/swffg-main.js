@@ -685,6 +685,7 @@ Hooks.once("init", async function () {
         if (combat?.handleCombatantAddition) await combat.handleCombatantAddition(combatant, context, options, combatantId);
       });
       CONFIG.FFG.preCombatDelete = Hooks.on("preDeleteCombatant", registerHandleCombatantRemoval);
+      allowSlotClaimantMovement();
     }
   }
 
@@ -2043,5 +2044,35 @@ export function itemPillHover(event) {
   `;
   if (itemType !== undefined) {
     li.attr("data-tooltip", embeddedContent);
+  }
+}
+
+/**
+ * Monk's TokenBar can limit movement to "combat turn": only the current combatant's token may move. With
+ * generic slots the current combatant is the slot, and the character acting in it is whoever claimed it, so
+ * no player could ever move on their turn. This lets the claimant of the current slot move as well.
+ */
+async function allowSlotClaimantMovement() {
+  if (!game.modules.get("monks-tokenbar")?.active) return;
+  try {
+    const { MonksTokenBar } = await import(foundry.utils.getRoute("modules/monks-tokenbar/monks-tokenbar.js"));
+    const original = MonksTokenBar?.allowMovement;
+    if (typeof original !== "function") return;
+    MonksTokenBar.allowMovement = function (token, notify = true) {
+      try {
+        const combat = game.combats.active;
+        const mode = token?.getFlag?.("monks-tokenbar", "movement") || game.settings.get("monks-tokenbar", "movement");
+        if (!game.user.isGM && token && mode === "combat" && combat?.started && combat.combatant) {
+          const claimantId = combat.getSlotClaims?.(combat.round, combat.combatant.id);
+          const claimant = claimantId ? combat.combatants.get(claimantId) : null;
+          if (claimant?.tokenId === token.id) return true;
+        }
+      } catch (err) {
+        CONFIG.logger.warn("Checking the slot claim for Monk's TokenBar movement failed", err);
+      }
+      return original.call(this, token, notify);
+    };
+  } catch (err) {
+    CONFIG.logger.warn("Could not tell Monk's TokenBar about initiative slot claims", err);
   }
 }

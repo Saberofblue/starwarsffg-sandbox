@@ -227,7 +227,8 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       }
     });
     hookSelector.setSelected(this.data.selected.background.hook?.uuid, false);
-    if (this.data.selected.rules === "fad") {
+    // an attitude toward the Force is offered under every ruleset, and may be left blank
+    if (this.element.querySelector('#force_attitude')) {
       const forceAttitudeSelector = new SlimSelect({
         select: '#force_attitude',
         events: {
@@ -1044,7 +1045,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       ui.notifications.warn(`Unable to find culture ${itemNametarget}!`);
       return;
     }
-    $("#cultured_esc").text(selectedItem.system.description);
+    $("#cultured_esc").html(await foundry.applications.ux.TextEditor.enrichHTML(selectedItem.system.description ?? ""));
     this.data.selected.background.culture = selectedItem;
   }
 
@@ -1060,7 +1061,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       ui.notifications.warn(`Unable to find hook ${itemNametarget}!`);
       return;
     }
-    $("#hook_desc").text(selectedItem.system.description);
+    $("#hook_desc").html(await foundry.applications.ux.TextEditor.enrichHTML(selectedItem.system.description ?? ""));
     this.data.selected.background.hook = selectedItem;
   }
 
@@ -1076,7 +1077,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       ui.notifications.warn(`Unable to find force attitude ${itemNametarget}!`);
       return;
     }
-    $("#force_attitude_desc").text(selectedItem.system.description);
+    $("#force_attitude_desc").html(await foundry.applications.ux.TextEditor.enrichHTML(selectedItem.system.description ?? ""));
     this.data.selected.background.forceAttitude = selectedItem;
   }
 
